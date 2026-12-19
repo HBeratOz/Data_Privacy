@@ -1,0 +1,49 @@
+Eğitim demosu • Tüm veriler sentetiktir. Senaryolar birbirinden bağımsızdır.
+
+==============================================================================
+1) NAİF YÖNTEM | Hash paylaşımı hangi bilgiyi açığa çıkarır?
+==============================================================================
+Banka kendi listesinde eşleşen 240 satırı belirleyebildi.
+İlk üç satır numarası [4, 6, 12]. Hedef yalnızca toplamı öğrenmekti.
+
+==============================================================================
+2) PSI-Cardinality + DP | Tek sorgu
+==============================================================================
+Banka 1000, firma 800 kayıt. ε = 0.1, δ = 1e-06, ek kayıt = 218
+Adım 1  Banka → Firma   | Maskeli banka listesi (1218 eleman)
+Adım 2  Firma → Banka   | Karıştırılmış listeler (1218 ve 1018 eleman)
+Adım 3  Bankanın sonucu | Kesişim + firmanın gürültüsü = 238
+Adım 4  Banka → Firma   | Banka kendi gürültüsünü ekler. Ara değer kaydedilmez.
+Adım 5  Firmanın sonucu | Kesişim + bankanın gürültüsü = 241
+Simülatörün karşılaştırma değeri 240. Süre 15.4 sn.
+İki rol tek süreçte gösteriliyor. Her taraf yalnız kendi tahminini alır.
+
+==============================================================================
+3) FARK DENEYİ | Ayşe firmanın müşterisi mi?
+==============================================================================
+DP yok  | Ayşe müşteri       | Ayşe'siz   11, Ayşe'li   12, fark +1
+DP yok  | Ayşe müşteri değil | Ayşe'siz   11, Ayşe'li   11, fark +0
+ε = 0.1 | Ayşe müşteri       | Ayşe'siz   11, Ayşe'li    5, fark -6
+ε = 0.1 | Ayşe müşteri değil | Ayşe'siz    8, Ayşe'li    9, fark +1
+Kesin sayımda fark üyeliği verir. Gürültülü iki sayımın farkı rastgeledir.
+Her senaryo bağımsızdır. DP kolunda iki yanıt toplam ε = 0.2 ve δ = 2e-6 harcar.
+
+==============================================================================
+4) TEKRAR | Bütçe uygulanmazsa çoğunluk oyunun başarı oranı
+==============================================================================
+İki olasılık eşit, diğer kayıtlar biliniyor. Her hücre için 20.000 deneme.
+tekrar                           1                     5                    25                   101
+DP yok                        %100                  %100                  %100                  %100
+ε = 0.1          %52.5 (sim %52.5)     %54.7 (sim %55.2)     %60.0 (sim %60.1)     %69.3 (sim %69.4)
+ε = 0.5          %62.2 (sim %62.1)     %72.1 (sim %71.9)     %89.5 (sim %89.1)     %99.4 (sim %99.4)
+ε = 1.0          %73.1 (sim %73.4)     %87.6 (sim %87.3)     %99.3 (sim %99.4)   %100.0 (sim %100.0)
+
+Ayrı bütçe deneyi | Her taraf için toplam ε = 0.5 ve δ = 5e-6
+  Sorgu 1 yanıtlandı. Kalan ε = 0.4, δ = 4e-06
+  Sorgu 2 yanıtlandı. Kalan ε = 0.3, δ = 3e-06
+  Sorgu 3 yanıtlandı. Kalan ε = 0.2, δ = 2e-06
+  Sorgu 4 yanıtlandı. Kalan ε = 0.1, δ = 1e-06
+  Sorgu 5 yanıtlandı. Kalan ε = 0.0, δ = 0
+  Sorgu 6 REDDEDİLDİ. Gizlilik bütçesi yetersiz.
+
+Grafikler: grafik_dagilim.png, grafik_tekrar.png
